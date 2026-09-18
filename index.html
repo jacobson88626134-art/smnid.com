@@ -713,23 +713,8 @@
                     </p>
 
                     <!-- Messenger Cards Grid -->
-                    <div class="max-w-3xl mx-auto pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- Channel Talk Card -->
-                        <div class="bg-slate-800/90 p-5 rounded-2xl border border-emerald-500/30 flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
-                                    <i class="fa-solid fa-comments"></i>
-                                </div>
-                                <div class="text-left">
-                                    <div class="text-xs text-slate-400">채널톡 실시간 상담</div>
-                                    <div class="text-base font-bold text-white">웹 1:1 상담하기</div>
-                                </div>
-                            </div>
-                            <button onclick="openChannelTalk()" class="px-3.5 py-2.5 rounded-lg bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-400 transition-colors flex items-center gap-1">
-                                상담
-                            </button>
-                        </div>
-
+                    <div class="max-w-3xl mx-auto pt-4 grid grid-cols-1 sm:grid-cols-1 gap-4">
+                       
                         <!-- Telegram 1 -->
                         <div class="bg-slate-800/90 p-5 rounded-2xl border border-sky-500/30 flex items-center justify-between">
                             <div class="flex items-center gap-3">
@@ -893,53 +878,8 @@
             }, 2500);
         }
 
-        // Channel Talk Integration Helper
-        function openChannelTalk() {
-            if (window.ChannelIO) {
-                ChannelIO('show');
-                ChannelIO('open');
-            } else {
-                showToast('채널톡 상담창을 호출하고 있습니다.');
-            }
-        }
+  
     </script>
 
-    <!-- Channel Plugin Script -->
-    <script>
-      (function() {
-        var w = window;
-        if (w.ChannelIO) {
-          return w.console.error("ChannelIO script included twice.");
-        }
-        var ch = function() {
-          ch.c(arguments);
-        };
-        ch.q = [];
-        ch.c = function(args) {
-          ch.q.push(args);
-        };
-        w.ChannelIO = ch;
-        function l() {
-          if (w.ChannelIOInitialized) {
-            return;
-          }
-          w.ChannelIOInitialized = true;
-          var s = document.createElement("script");
-          s.type = "text/javascript";
-          s.async = true;
-          s.src = "https://ch-plugin.channel.io/plugin/ch-plugin-web.js";
-          var x = document.getElementsByTagName("script")[0];
-          if (x.parentNode) {
-            x.parentNode.insertBefore(s, x);
-          }
-        }
-        if (document.readyState === "complete") {
-          l();
-        } else {
-          w.addEventListener("DOMContentLoaded", l);
-          w.addEventListener("load", l);
-        }
-      })();
-    </script>
 </body>
 </html>
