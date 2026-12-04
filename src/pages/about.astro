@@ -1,0 +1,269 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config';
+
+const aboutUrl = `${SITE.domain}/about/`;
+
+const aboutSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `소문난아이디 브랜드 소개 | ${SITE.name}`,
+    url: aboutUrl,
+    description:
+      '클린 IP 기반 계정 선별, 단일 정찰 단가표, 4단계 출고 검수 및 24시간 A/S 원칙으로 운영되는 네이버 아이디 전문 공급 파트너 소문난아이디를 소개합니다.',
+    mainEntity: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: SITE.domain,
+      logo: `${SITE.domain}/favicon.png`,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '홈', item: SITE.domain },
+      { '@type': 'ListItem', position: 2, name: '소개', item: aboutUrl },
+    ],
+  },
+];
+---
+
+<Layout
+  title="소문난아이디 소개 | 클린 IP 선별 원칙 및 운영 철학"
+  description="소문난아이디는 스팸 이력 없는 클린 IP 선별, 단일 정찰 단가표, 4단계 출고 검수 및 24시간 A/S 원칙을 지키는 네이버 아이디 전문 파트너입니다."
+  keywords="소문난아이디 소개, 네이버 아이디 판매처, 클린 IP 계정, 마케팅 대행사 파트너, SMNID"
+  schemaJson={aboutSchema}
+>
+  <!-- 1. 브랜드 히어로 -->
+  <section class="about-hero">
+    <div class="container narrow">
+      <span class="badge">ABOUT SMNID</span>
+      <h1>투명한 기준과 철저한 검수로 신뢰를 쌓는<br /><span>소문난아이디</span></h1>
+      <p class="hero-desc">
+        마케팅 현장의 성과는 단순한 저단가가 아니라 <strong>안정적으로 오래 유지되는 계정 품질</strong>에서
+        결정됩니다. 소문난아이디는 일회성 판매에 그치지 않고, 마케팅 대행사와 실행사가 믿고 정기 거래할 수
+        있는 표준 공급 체계와 명확한 A/S 기준을 지켜가고 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. 4가지 핵심 운영 원칙 -->
+  <section class="vision-section">
+    <div class="container">
+      <h2 class="section-title">소문난아이디가 지키는 4가지 운영 원칙</h2>
+      <p class="section-sub">
+        불투명한 시세와 책임 없는 발송 관행을 없애고, 실무자가 안심하고 업무에만 집중할 수 있는 기준을 세웠습니다.
+      </p>
+
+      <div class="principle-grid">
+        <article class="principle-card">
+          <span class="num">01</span>
+          <h3>클린 IP 중심의 엄격한 선별</h3>
+          <p>
+            이미 스팸 이력이 쌓인 공용 IP나 해외 프록시 대역의 계정은 로그인 직후 보호조치로 이어집니다.
+            소문난아이디는 국내 정상 통신사 기반의 깨끗한 환경에서 관리된 계정만 엄선하며,
+            이력이 불분명한 데이터는 출고 전 단계에서 전량 제외합니다.
+          </p>
+        </article>
+
+        <article class="principle-card">
+          <span class="num">02</span>
+          <h3>거품 없는 투명한 단일 정찰제</h3>
+          <p>
+            상담할 때마다 달라지는 임의 견적이 아니라, 공식 홈페이지에 모든 기준을 투명하게 공개합니다.
+            <strong>일회용 단기(1,600원 · 최소 20개 · 서비스 3~5개 증정)</strong>,
+            <strong>비실명 1년 이상(14,000원 · 최소 5개)</strong>,
+            <strong>휴면 실명 국내(18,000원 · 최소 5개)</strong> 3단계 정찰제로 운영됩니다.
+          </p>
+        </article>
+
+        <article class="principle-card">
+          <span class="num">03</span>
+          <h3>명확한 24시간 A/S 책임 보장</h3>
+          <p>
+            중장기 및 고지수 작업에 투입되는 비실명(1년 이상)과 휴면(실명 국내) 상품은 리스트 수령 후
+            24시간 이내 발생한 초기 비밀번호 오류·로그인 불가·비실명 상태에 대해 확인 즉시 100% 무상 교체를
+            보장합니다. 일회용 특가 상품은 현장 변수에 대비할 수 있도록 서비스 수량(3~5개)을 추가 증정합니다.
+          </p>
+        </article>
+
+        <article class="principle-card">
+          <span class="num">04</span>
+          <h3>계정 수명을 높이는 실무 노하우 공개</h3>
+          <p>
+            고품질 계정을 공급받는 것만큼 올바른 접속 환경을 유지하는 것도 중요합니다. 모바일 테더링 IP 전환법,
+            브라우저 쿠키 분리, 초기 예열 패턴 등 현장에서 검증된 운영 매뉴얼을
+            <a href="/guide/" class="inline-link">안전 사용 가이드</a>와
+            <a href="/blog/" class="inline-link">공식 블로그</a>에서 상시 공유합니다.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 출고 전 4단계 품질 검수 -->
+  <section class="qc-section">
+    <div class="container">
+      <h2 class="section-title">출고 전 4단계 품질 검수 프로세스</h2>
+      <p class="section-sub">
+        오래 방치된 재고가 아닌, 주문 시점에 맞춰 4단계 확인을 통과한 계정만 표준 포맷으로 발송합니다.
+      </p>
+
+      <div class="qc-grid">
+        <div class="qc-step">
+          <span class="qc-badge">STEP 01</span>
+          <h3>생성 환경 및 이력 확인</h3>
+          <p>국내 정상 통신사 대역 여부와 과거 스팸·제재 이력을 1차로 스크리닝합니다.</p>
+        </div>
+        <div class="qc-step">
+          <span class="qc-badge">STEP 02</span>
+          <h3>연식 및 등급 정밀 분류</h3>
+          <p>일회용(단기), 비실명(1년 이상), 휴면(실명 국내) 등급을 목적에 맞게 분류합니다.</p>
+        </div>
+        <div class="qc-step">
+          <span class="qc-badge">STEP 03</span>
+          <h3>출고 직전 정상 상태 검수</h3>
+          <p>계정 잠금 및 오류 여부를 최종 확인하고 실무에 바로 쓸 수 있는 규격으로 정리합니다.</p>
+        </div>
+        <div class="qc-step">
+          <span class="qc-badge">STEP 04</span>
+          <h3>신속 전달 및 24시간 대응</h3>
+          <p>입금 확인 후 평균 10분~1시간 이내 순차 발송하며 텔레그램으로 실시간 피드백을 지원합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 공급 라인업 및 정찰 기준 요약 (PC: 표 / 모바일: 카드형 자동 변환) -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">소문난아이디 공식 공급 라인업 요약</h2>
+      <p class="section-sub">
+        작업 강도와 캠페인 기간에 맞춰 가장 효율적인 등급을 선택하실 수 있습니다.
+      </p>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>개당 단가</th>
+            <th>최소 주문 수량</th>
+            <th>핵심 혜택 및 A/S</th>
+            <th>권장 용도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-name" data-label="구분">
+              <strong>⚡ 일회용 (단기)</strong>
+            </td>
+            <td data-label="개당 단가"><strong class="price-accent">1,600원</strong></td>
+            <td data-label="최소 주문 수량">20개 이상</td>
+            <td data-label="핵심 혜택 및 A/S">
+              <span class="benefit-pill">서비스 3~5개 추가 증정</span>
+            </td>
+            <td data-label="권장 용도">단기 유입, 댓글·쪽지 대량 배포</td>
+          </tr>
+          <tr>
+            <td class="col-name" data-label="구분">
+              <strong>🛡️ 비실명 (1년 이상)</strong>
+            </td>
+            <td data-label="개당 단가"><strong class="price-accent">14,000원</strong></td>
+            <td data-label="최소 주문 수량">5개 이상</td>
+            <td data-label="핵심 혜택 및 A/S">1년+ 연식 · 24시간 무상 A/S</td>
+            <td data-label="권장 용도">카페 바이럴, 중장기 커뮤니티 소통</td>
+          </tr>
+          <tr class="row-featured">
+            <td class="col-name" data-label="구분">
+              <strong>👑 휴면 (실명 국내)</strong>
+              <span class="mini-tag">인기</span>
+            </td>
+            <td data-label="개당 단가"><strong class="price-accent">18,000원</strong></td>
+            <td data-label="최소 주문 수량">5개 이상</td>
+            <td data-label="핵심 혜택 및 A/S">국내 실명 완료 · 24시간 무상 A/S</td>
+            <td data-label="권장 용도">블로그 상위노출, 지식인, 브랜드 마케팅</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. 소문난아이디 거래·운영 핵심 Q&A -->
+  <section class="process-section">
+    <div class="container narrow">
+      <h2 class="section-title">거래 전 자주 확인하시는 질문</h2>
+      <p class="section-sub">처음 문의하시는 파트너사가 가장 궁금해하시는 운영 기준입니다.</p>
+
+      <div class="faq-list">
+        <details open>
+          <summary>Q. 소량 테스트 구매 후 정기 거래로 전환할 수 있나요?</summary>
+          <p>
+            네, 가능합니다. 비실명(1년 이상)과 휴면(실명 국내)은 5개부터, 일회용(단기)은 20개부터
+            부담 없이 테스트해 보실 수 있습니다. 실제 작업 환경에서 품질과 발송 속도를 직접 확인하신 뒤
+            정기 공급 일정을 조율하는 대행사 파트너가 가장 많습니다.
+          </p>
+        </details>
+        <details>
+          <summary>Q. 상담 및 발송은 어떤 채널로 진행되나요?</summary>
+          <p>
+            모든 재고 확인, 견적 안내, 리스트 전달 및 24시간 A/S 접수는 공식 텔레그램 1:1 채널로
+            일원화하여 빠르고 정확하게 응대하고 있습니다.
+          </p>
+        </details>
+        <details>
+          <summary>Q. 처음 운영하는 실무자도 안전하게 사용할 수 있나요?</summary>
+          <p>
+            네. <a href="/guide/" class="inline-link">안전 사용 가이드</a>에 정리된 1계정 1단독 IP(모바일 테더링)
+            원칙과 브라우저 분리 수칙만 지켜 주시면 보호조치 위험을 크게 줄이고 장기간 안정적으로
+            계정을 운영할 수 있습니다.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 추천 파트너 및 하단 CTA -->
+  <section class="partner-section">
+    <div class="container narrow">
+      <h2 class="section-title">이런 분들께 소문난아이디가 적합합니다</h2>
+      <p class="section-sub">
+        소량 테스트를 시작하는 개인 마케터부터 대량 정기 공급이 필요한 실행사까지 맞춤형으로 지원합니다.
+      </p>
+
+      <ul class="check-list">
+        <li>
+          <strong>마케팅 대행사 및 바이럴 실행사:</strong>
+          단가와 품질이 매번 달라지는 기존 거래처 대신, 일관된 스펙과 24시간 A/S가 보장되는
+          정기 공급 파트너를 찾고 계신 팀
+        </li>
+        <li>
+          <strong>블로그·카페 브랜드 운영 담당자:</strong>
+          생성 연식과 신뢰도가 중요한 콘텐츠 배포를 위해 국내 실명 휴면 계정(18,000원) 및
+          1년 이상 비실명 계정(14,000원)이 필요하신 실무자
+        </li>
+        <li>
+          <strong>효율적인 단기 확산 캠페인 진행자:</strong>
+          초기 유입과 댓글·배포 작업을 합리적인 비용(1,600원 · 서비스 3~5개 추가 증정)으로
+          신속하게 집행해야 하는 프로젝트 담당자
+        </li>
+      </ul>
+
+      <div class="about-cta">
+        <h3>소문난아이디와 안정적인 마케팅을 시작해 보세요</h3>
+        <p>공식 단가표와 안전 사용 가이드를 먼저 확인하시거나, 텔레그램으로 바로 재고와 견적을 문의하실 수 있습니다.</p>
+        <div class="cta-actions">
+          <a href="/#pricing" class="btn-primary">공식 단가표 보기</a>
+          <a href="/guide/" class="btn-outline">안전 사용 가이드</a>
+          <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer" class="btn-telegram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+            </svg>
+            텔레그램 1:1 견적 상담
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
