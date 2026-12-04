@@ -7,6 +7,52 @@ const recentPosts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
 
+const productImage = `${SITE.domain}/og-image.png`;
+const pricingUrl = `${SITE.domain}/#pricing`;
+
+const digitalShipping = {
+  '@type': 'OfferShippingDetails',
+  shippingRate: {
+    '@type': 'MonetaryAmount',
+    value: 0,
+    currency: 'KRW',
+  },
+  shippingDestination: {
+    '@type': 'DefinedRegion',
+    addressCountry: 'KR',
+  },
+  deliveryTime: {
+    '@type': 'ShippingDeliveryTime',
+    handlingTime: {
+      '@type': 'QuantitativeValue',
+      minValue: 0,
+      maxValue: 1,
+      unitCode: 'DAY',
+    },
+    transitTime: {
+      '@type': 'QuantitativeValue',
+      minValue: 0,
+      maxValue: 0,
+      unitCode: 'DAY',
+    },
+  },
+};
+
+const noReturnPolicy = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'KR',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+};
+
+const exchange24hPolicy = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'KR',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 1,
+  returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/FreeReturn',
+};
+
 const schemas = [
   {
     '@context': 'https://schema.org',
@@ -24,39 +70,69 @@ const schemas = [
         '@type': 'Product',
         position: 1,
         name: '일회용 (단기) 네이버 아이디',
+        image: [productImage],
+        sku: 'SMNID-SHORT-01',
+        brand: {
+          '@type': 'Brand',
+          name: SITE.name,
+        },
         description:
           '최소 20개부터 구매 가능, 서비스 3~5개 추가 증정. 대량 배포 및 단기 유입 작업 최적화.',
         offers: {
           '@type': 'Offer',
+          url: pricingUrl,
           priceCurrency: 'KRW',
           price: '1600',
+          priceValidUntil: '2027-12-31',
           availability: 'https://schema.org/InStock',
+          shippingDetails: digitalShipping,
+          hasMerchantReturnPolicy: noReturnPolicy,
         },
       },
       {
         '@type': 'Product',
         position: 2,
         name: '비실명 (1년 이상) 네이버 아이디',
+        image: [productImage],
+        sku: 'SMNID-NONREAL-02',
+        brand: {
+          '@type': 'Brand',
+          name: SITE.name,
+        },
         description:
           '최소 5개부터 구매 가능. 1년 이상 생성 연식으로 안정적인 바이럴 및 커뮤니티 활동 지원.',
         offers: {
           '@type': 'Offer',
+          url: pricingUrl,
           priceCurrency: 'KRW',
           price: '14000',
+          priceValidUntil: '2027-12-31',
           availability: 'https://schema.org/InStock',
+          shippingDetails: digitalShipping,
+          hasMerchantReturnPolicy: exchange24hPolicy,
         },
       },
       {
         '@type': 'Product',
         position: 3,
         name: '휴면 (실명 국내) 네이버 아이디',
+        image: [productImage],
+        sku: 'SMNID-DORMANT-03',
+        brand: {
+          '@type': 'Brand',
+          name: SITE.name,
+        },
         description:
           '최소 5개부터 구매 가능. 블로그 포스팅·카페·지식인 등 고지수가 필요한 브랜드 마케팅용.',
         offers: {
           '@type': 'Offer',
+          url: pricingUrl,
           priceCurrency: 'KRW',
           price: '18000',
+          priceValidUntil: '2027-12-31',
           availability: 'https://schema.org/InStock',
+          shippingDetails: digitalShipping,
+          hasMerchantReturnPolicy: exchange24hPolicy,
         },
       },
     ],
