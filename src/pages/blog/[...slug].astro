@@ -1,0 +1,202 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { SITE } from '../../config';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: post,
+  }));
+}
+
+type Props = CollectionEntry<'blog'>;
+const post = Astro.props;
+const { Content } = await post.render();
+
+const postUrl = `${SITE.domain}/blog/${post.slug}/`;
+const postImageUrl = new URL(post.data.image, SITE.domain).href;
+
+const articleSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.data.title,
+    description: post.data.description,
+    image: [postImageUrl],
+    datePublished: post.data.pubDate.toISOString(),
+    dateModified: post.data.pubDate.toISOString(),
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      logo: { '@type': 'ImageObject', url: `${SITE.domain}/favicon.png` },
+    },
+    mainEntityOfPage: postUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '홈', item: SITE.domain },
+      { '@type': 'ListItem', position: 2, name: '블로그', item: `${SITE.domain}/blog/` },
+      { '@type': 'ListItem', position: 3, name: post.data.title, item: postUrl },
+    ],
+  },
+];
+---
+
+<Layout
+  title={`${post.data.title} | ${SITE.name}`}
+  description={post.data.description}
+  keywords={post.data.keywords}
+  ogType="article"
+  ogImage={post.data.image}
+  schemaJson={articleSchema}
+>
+  <article class="post-wrap">
+    <div class="container narrow">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">홈</a> / <a href="/blog/">블로그</a> / <span>{post.data.category}</span>
+      </nav>
+
+      <header class="post-header">
+        <span class="cat">{post.data.category}</span>
+        <h1>{post.data.title}</h1>
+        <time datetime={post.data.pubDate.toISOString()}>
+          작성일: {post.data.pubDate.toLocaleDateString('ko-KR')}
+        </time>
+      </header>
+
+      <figure class="post-cover">
+        <img src={post.data.image} alt={post.data.title} width="1200" height="675" />
+      </figure>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <div class="post-cta">
+        <h3>목적에 맞는 검증된 계정이 필요하신가요?</h3>
+        <p>일회용(1,600원) · 비실명 1년+(14,000원) · 휴면 실명 국내(18,000원) 정찰 단가를 확인해 보세요.</p>
+        <div class="post-cta-btns">
+          <a href="/#pricing" class="btn-primary">공식 단가표 확인</a>
+          <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer" class="btn-outline">
+            텔레그램 실시간 상담
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .post-wrap {
+    padding: 56px 0 88px;
+  }
+  .narrow {
+    max-width: 780px;
+  }
+  .breadcrumb {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-bottom: 18px;
+  }
+  .breadcrumb a:hover {
+    color: var(--primary-dark);
+  }
+  .post-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cat {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+  .post-header h1 {
+    font-size: 2rem;
+    line-height: 1.35;
+    margin: 8px 0 12px;
+    letter-spacing: -0.03em;
+  }
+  .post-header time {
+    font-size: 0.88rem;
+    color: #64748b;
+  }
+
+  .post-cover {
+    margin-bottom: 32px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .post-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Markdown 본문 스타일 */
+  .prose :global(h2) {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin: 36px 0 14px;
+    color: #0f172a;
+  }
+  .prose :global(h3) {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 24px 0 10px;
+  }
+  .prose :global(p) {
+    margin-bottom: 16px;
+    color: #334155;
+    font-size: 1.02rem;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 22px;
+    margin-bottom: 18px;
+    color: #334155;
+  }
+  .prose :global(li) {
+    margin-bottom: 8px;
+  }
+  .prose :global(blockquote) {
+    border-left: 4px solid var(--primary);
+    background: #f1f5f9;
+    padding: 14px 18px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .prose :global(a) {
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .post-cta {
+    margin-top: 52px;
+    padding: 32px;
+    border-radius: 16px;
+    background: var(--bg-dark);
+    color: #fff;
+    text-align: center;
+  }
+  .post-cta h3 {
+    margin-bottom: 10px;
+  }
+  .post-cta p {
+    color: #cbd5e1;
+    margin-bottom: 22px;
+  }
+  .post-cta-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>

@@ -1,0 +1,322 @@
+---
+import { SITE } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  schemaJson?: object | object[];
+}
+
+const {
+  title = SITE.defaultTitle,
+  description = SITE.defaultDescription,
+  keywords = '소문난아이디, 네이버 아이디 판매, 네이버 아이디 구매, 네이버 비실명 아이디, 네이버 휴면 아이디, 네이버 일회용 아이디',
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  ogImage = '/og-image.png',
+  schemaJson,
+} = Astro.props;
+
+const canonicalURL = new URL(canonicalPath, SITE.domain).href;
+const ogImageURL = new URL(ogImage, SITE.domain).href;
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <!-- Open Graph / SNS 공유 -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:locale" content="ko_KR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Pretendard 폰트 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"
+    />
+
+    {schemaJson && (
+      <script type="application/ld+json" set:html={JSON.stringify(schemaJson)} />
+    )}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="logo">
+          <img src="/favicon.png" alt="소문난아이디 로고" width="28" height="28" />
+          <span>{SITE.name}</span>
+        </a>
+        <nav class="nav" aria-label="주요 메뉴">
+          <a href="/#pricing">단가표</a>
+          <a href="/guide/">사용 가이드</a>
+          <a href="/blog/">블로그</a>
+          <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer" class="btn-nav">
+            텔레그램 상담
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong class="footer-brand">{SITE.name}</strong>
+          <p class="footer-desc">
+            클린 IP 기반 선별 데이터 공급 및 투명한 단가·A/S 운영을 원칙으로 합니다.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="/">홈</a>
+          <a href="/#pricing">상품·단가</a>
+          <a href="/guide/">사용 가이드</a>
+          <a href="/blog/">마케팅 블로그</a>
+          <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer">1:1 상담</a>
+        </div>
+      </div>
+      <div class="container footer-copy">
+        <p>&copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- 우측 하단 고정 상담 버튼 -->
+    <a
+      href={SITE.telegramUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="floating-cta"
+      aria-label="텔레그램 실시간 상담"
+    >
+      실시간 텔레그램 상담
+    </a>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg-dark: #071124;
+    --bg-card: #0f1c36;
+    --bg-light: #f8fafc;
+    --primary: #03c75a;
+    --primary-dark: #02a54b;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    color: var(--text-main);
+    background: #ffffff;
+    line-height: 1.7;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(7, 17, 36, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .header-inner {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  .logo img {
+    border-radius: 6px;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .nav a:hover {
+    color: var(--primary);
+  }
+  .btn-nav {
+    background: var(--primary);
+    color: #071124 !important;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+  }
+  .btn-nav:hover {
+    background: #04dd65;
+  }
+
+  /* 공통 섹션 */
+  section {
+    padding: 72px 0;
+  }
+  .section-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+    color: #0f172a;
+  }
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 40px;
+  }
+
+  /* 버튼 */
+  .btn-primary {
+    display: inline-block;
+    background: var(--primary);
+    color: #071124;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary:hover {
+    background: #04dd65;
+    transform: translateY(-2px);
+  }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-weight: 600;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--bg-dark);
+    color: #94a3b8;
+    padding: 48px 0 32px;
+    font-size: 0.9rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .footer-brand {
+    color: #fff;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .footer-links a:hover {
+    color: var(--primary);
+  }
+  .footer-copy {
+    padding-top: 20px;
+    font-size: 0.85rem;
+  }
+
+  /* Floating CTA */
+  .floating-cta {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    z-index: 40;
+    background: var(--primary);
+    color: #071124;
+    font-weight: 800;
+    padding: 13px 20px;
+    border-radius: 999px;
+    box-shadow: 0 10px 25px rgba(3, 199, 90, 0.35);
+    font-size: 0.92rem;
+  }
+  .floating-cta:hover {
+    background: #04dd65;
+  }
+
+  @media (max-width: 720px) {
+    .nav {
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+    .btn-nav {
+      padding: 6px 12px;
+    }
+    section {
+      padding: 52px 0;
+    }
+    .section-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>
