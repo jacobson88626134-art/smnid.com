@@ -111,8 +111,11 @@ const schemas = [
       </p>
       <div class="hero-actions">
         <a href="#pricing" class="btn-primary">상품별 단가표 보기</a>
-        <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer" class="btn-outline">
-          1:1 실시간 견적 상담
+        <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer" class="btn-telegram">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+          </svg>
+          텔레그램 1:1 견적 상담
         </a>
       </div>
     </div>
@@ -138,9 +141,6 @@ const schemas = [
             <li><strong>추천 용도:</strong> 단기 유입, 댓글 확산, 대량 쪽지·배포</li>
             <li><strong>A/S 정책:</strong> 특가 및 추가 증정 상품 (발송 후 A/S 제외)</li>
           </ul>
-          <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer" class="card-btn">
-            일회용 계정 주문 문의
-          </a>
         </article>
 
         <!-- 2. 비실명 1년 이상 -->
@@ -154,9 +154,6 @@ const schemas = [
             <li><strong>추천 용도:</strong> 카페 활동, 지속형 바이럴, 커뮤니티 마케팅</li>
             <li><strong>A/S 정책:</strong> 수령 후 24시간 내 초기 오류 무상 교체</li>
           </ul>
-          <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer" class="card-btn">
-            비실명(1년+) 주문 문의
-          </a>
         </article>
 
         <!-- 3. 휴면 실명 국내 -->
@@ -170,14 +167,11 @@ const schemas = [
             <li><strong>추천 용도:</strong> 블로그 상위노출, 지식인, 브랜드 공식 마케팅</li>
             <li><strong>A/S 정책:</strong> 24시간 내 비밀번호 오류·비실명 즉시 교체</li>
           </ul>
-          <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer" class="card-btn featured-btn">
-            휴면(실명 국내) 주문 문의
-          </a>
         </article>
       </div>
 
-      <!-- 한눈에 보는 비교표 -->
-      <div class="table-wrap">
+      <!-- 한눈에 보는 비교표 (PC: 표 / 모바일: 카드형 자동 변환) -->
+      <div class="compare-wrap">
         <h3 class="sub-heading">계정 유형별 핵심 스펙 한눈에 비교</h3>
         <table class="compare-table">
           <thead>
@@ -191,25 +185,34 @@ const schemas = [
           </thead>
           <tbody>
             <tr>
-              <td><strong>⚡ 일회용 (단기)</strong></td>
-              <td>1,600원</td>
-              <td>20개 이상</td>
-              <td>서비스 3~5개 추가 증정</td>
-              <td>대량 배포, 단기 트래픽 유입</td>
+              <td class="col-name" data-label="구분">
+                <strong>⚡ 일회용 (단기)</strong>
+              </td>
+              <td data-label="개당 단가"><strong class="price-accent">1,600원</strong></td>
+              <td data-label="최소 주문 수량">20개 이상</td>
+              <td data-label="주요 특징 및 혜택">
+                <span class="benefit-pill">서비스 3~5개 추가 증정</span>
+              </td>
+              <td data-label="권장 마케팅 분야">대량 배포, 단기 트래픽 유입</td>
             </tr>
             <tr>
-              <td><strong>🛡️ 비실명 (1년 이상)</strong></td>
-              <td>14,000원</td>
-              <td>5개 이상</td>
-              <td>1년+ 연식 확보, 24시간 A/S</td>
-              <td>카페 바이럴, 반복 댓글·소통</td>
+              <td class="col-name" data-label="구분">
+                <strong>🛡️ 비실명 (1년 이상)</strong>
+              </td>
+              <td data-label="개당 단가"><strong class="price-accent">14,000원</strong></td>
+              <td data-label="최소 주문 수량">5개 이상</td>
+              <td data-label="주요 특징 및 혜택">1년+ 연식 확보 · 24시간 A/S</td>
+              <td data-label="권장 마케팅 분야">카페 바이럴, 반복 댓글·소통</td>
             </tr>
-            <tr>
-              <td><strong>👑 휴면 (실명 국내)</strong></td>
-              <td>18,000원</td>
-              <td>5개 이상</td>
-              <td>국내 실명 완료, 24시간 A/S</td>
-              <td>블로그 포스팅, 지식인, 상위노출</td>
+            <tr class="row-featured">
+              <td class="col-name" data-label="구분">
+                <strong>👑 휴면 (실명 국내)</strong>
+                <span class="mini-tag">인기</span>
+              </td>
+              <td data-label="개당 단가"><strong class="price-accent">18,000원</strong></td>
+              <td data-label="최소 주문 수량">5개 이상</td>
+              <td data-label="주요 특징 및 혜택">국내 실명 완료 · 24시간 A/S</td>
+              <td data-label="권장 마케팅 분야">블로그 포스팅, 지식인, 상위노출</td>
             </tr>
           </tbody>
         </table>
@@ -425,20 +428,19 @@ const schemas = [
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
-    margin-bottom: 48px;
+    margin-bottom: 52px;
   }
   .card {
     background: #fff;
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 32px 26px;
+    padding: 30px 26px;
     display: flex;
     flex-direction: column;
   }
   .card-featured {
     border: 2px solid var(--primary);
     box-shadow: 0 14px 36px rgba(3, 199, 90, 0.12);
-    position: relative;
   }
   .card-badge {
     display: inline-block;
@@ -464,7 +466,7 @@ const schemas = [
     font-size: 2rem;
     font-weight: 900;
     color: #0f172a;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     padding-bottom: 18px;
     border-bottom: 1px solid var(--border);
   }
@@ -480,8 +482,7 @@ const schemas = [
     gap: 12px;
     font-size: 0.95rem;
     color: var(--text-muted);
-    margin-bottom: 28px;
-    flex: 1;
+    margin-bottom: 0;
   }
   .spec-list .highlight {
     color: #028a3e;
@@ -489,53 +490,62 @@ const schemas = [
     padding: 8px 10px;
     border-radius: 8px;
   }
-  .card-btn {
-    text-align: center;
-    padding: 13px;
-    border-radius: 10px;
-    font-weight: 700;
-    background: #0f172a;
-    color: #fff;
-  }
-  .card-btn:hover {
-    background: #1e293b;
-  }
-  .featured-btn {
-    background: var(--primary);
-    color: #071124;
-  }
-  .featured-btn:hover {
-    background: #04dd65;
-  }
 
-  /* Compare Table */
+  /* Compare Table (Desktop) */
   .sub-heading {
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 16px;
-  }
-  .table-wrap {
-    overflow-x: auto;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: #0f172a;
+    letter-spacing: -0.02em;
   }
   .compare-table {
     width: 100%;
     border-collapse: collapse;
     background: #fff;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
     border: 1px solid var(--border);
     font-size: 0.95rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
   }
   .compare-table th,
   .compare-table td {
-    padding: 14px 16px;
+    padding: 15px 18px;
     text-align: left;
     border-bottom: 1px solid var(--border);
+  }
+  .compare-table tbody tr:last-child td {
+    border-bottom: none;
   }
   .compare-table th {
     background: #0f172a;
     color: #fff;
     font-weight: 600;
+  }
+  .price-accent {
+    color: #0f172a;
+    font-weight: 800;
+  }
+  .benefit-pill {
+    display: inline-block;
+    background: #ecfdf5;
+    color: #028a3e;
+    font-weight: 700;
+    font-size: 0.86rem;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .mini-tag {
+    display: inline-block;
+    margin-left: 6px;
+    background: var(--primary);
+    color: #071124;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    vertical-align: middle;
   }
 
   /* Features */
@@ -688,6 +698,7 @@ const schemas = [
     color: #94a3b8;
   }
 
+  /* 태블릿 & 모바일 반응형 */
   @media (max-width: 900px) {
     .pricing-grid,
     .feature-grid,
@@ -695,8 +706,87 @@ const schemas = [
     .post-grid {
       grid-template-columns: 1fr;
     }
+    .hero {
+      padding: 68px 0 60px;
+    }
     .hero h1 {
-      font-size: 1.95rem;
+      font-size: 1.9rem;
+    }
+    .hero-desc {
+      font-size: 0.98rem;
+    }
+  }
+
+  /* 모바일 핵심 스펙 비교표 → 카드형 UI 자동 변환 */
+  @media (max-width: 768px) {
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .compare-table {
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+    .compare-table thead {
+      display: none;
+    }
+    .compare-table tbody {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .compare-table tr {
+      display: block;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .compare-table tr.row-featured {
+      border: 2px solid var(--primary);
+    }
+    .compare-table td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      font-size: 0.92rem;
+      text-align: right;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .compare-table td:last-child {
+      border-bottom: none;
+    }
+    .compare-table td::before {
+      content: attr(data-label);
+      font-weight: 700;
+      color: #64748b;
+      font-size: 0.86rem;
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .compare-table td.col-name {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 1.02rem;
+      padding: 14px 16px;
+      border-bottom: none;
+      text-align: left;
+    }
+    .compare-table td.col-name::before {
+      display: none;
+    }
+    .compare-table td .price-accent {
+      color: var(--primary-dark);
+      font-size: 1.05rem;
     }
   }
 </style>
