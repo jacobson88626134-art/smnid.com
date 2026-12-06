@@ -1061,6 +1061,36 @@ section {
   text-decoration: underline;
 }
 
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 0.94rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose th,
+.prose td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.prose th {
+  background: #0f172a;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.prose tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
 .post-cta {
   margin-top: 52px;
   padding: 32px;
